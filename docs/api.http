@@ -1,0 +1,129 @@
+@baseUrl = http://127.0.0.1:4900
+@buyerEmail = buyer@estate.test
+@agentEmail = maya@estate.test
+@adminEmail = admin@estate.test
+@password = password123
+
+### Health
+GET {{baseUrl}}/health
+
+### Register user
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Demo Buyer",
+  "email": "demo-buyer@example.com",
+  "password": "password123",
+  "role": "user"
+}
+
+### Login buyer
+# Copy token from the response into @buyerToken below.
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{buyerEmail}}",
+  "password": "{{password}}"
+}
+
+@buyerToken = paste-buyer-token-here
+
+### Login agent
+# Copy token from the response into @agentToken below.
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{agentEmail}}",
+  "password": "{{password}}"
+}
+
+@agentToken = paste-agent-token-here
+
+### Login admin
+# Copy token from the response into @adminToken below.
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{password}}"
+}
+
+@adminToken = paste-admin-token-here
+
+### Current user
+GET {{baseUrl}}/users/me
+Authorization: Bearer {{buyerToken}}
+
+### Property types
+GET {{baseUrl}}/property-types
+
+### Properties
+GET {{baseUrl}}/properties
+
+### Search properties
+GET {{baseUrl}}/properties/search?q=Dubai&purpose=sale&bedrooms=2
+
+### Filter properties by location
+GET {{baseUrl}}/properties?location=London&purpose=rent
+
+### Property details
+GET {{baseUrl}}/properties/property-id-here
+
+### Favorite property
+POST {{baseUrl}}/properties/property-id-here/favorite
+Authorization: Bearer {{buyerToken}}
+
+### My favorites
+GET {{baseUrl}}/favorites
+Authorization: Bearer {{buyerToken}}
+
+### Submit inquiry
+POST {{baseUrl}}/inquiries
+Authorization: Bearer {{buyerToken}}
+Content-Type: application/json
+
+{
+  "propertyId": "property-id-here",
+  "name": "Sophia Laurent",
+  "email": "sophia@example.com",
+  "phone": "+1 555 0199",
+  "message": "I would like to arrange a private viewing this week."
+}
+
+### Agent profile
+GET {{baseUrl}}/agents/agent-user-id-here
+
+### Create property as agent
+POST {{baseUrl}}/properties
+Authorization: Bearer {{agentToken}}
+Content-Type: application/json
+
+{
+  "propertyTypeId": "apartment",
+  "title": "Demo Waterfront Apartment",
+  "description": "A polished listing created by the agent workflow for approval testing.",
+  "purpose": "rent",
+  "price": 4200,
+  "currency": "USD",
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "areaSqm": 112,
+  "furnished": true
+}
+
+### Approve property as admin
+PATCH {{baseUrl}}/admin/properties/property-id-here/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "status": "approved"
+}
+
+### Admin listing metrics
+GET {{baseUrl}}/admin/listings
+Authorization: Bearer {{adminToken}}

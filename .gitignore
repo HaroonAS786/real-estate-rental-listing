@@ -1,0 +1,10 @@
+.DS_Store
+.env
+node_modules/
+dist/
+coverage/
+.metro-cache/
+android/.gradle/
+ios/Pods/
+build/
+*.log
